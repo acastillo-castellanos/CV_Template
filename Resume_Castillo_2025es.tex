@@ -1,0 +1,228 @@
+\documentclass[10pt,a4paper, withhyper]{altacv}
+\usepackage{lastpage}
+\usepackage{setspace}
+\setstretch{1.25}
+
+\usepackage{fancyhdr}
+\fancyhf{}        % Clear all header and footer fields (important!)
+\fancyfoot[L]{\small 10/2025, CV de Andrés CASTILLO, \thepage/\pageref{LastPage}} % Put the page number in the Center of the footer
+\renewcommand{\headrulewidth}{0pt}   % Optional: Remove header line if present
+
+% Change the page layout if you need to
+\geometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.5cm,columnsep=1.25cm}
+
+% The paracol package lets 
+% you typeset columns of text in parallel
+\usepackage{paracol}
+\usepackage[default]{opensans}
+\usepackage{tcolorbox}
+\usepackage[spanish]{babel}
+
+% Change the colours if you want to
+\definecolor{tangerine}{HTML}{8FBC8F}
+
+\colorlet{name}{black}
+\colorlet{tagline}{tangerine}
+\colorlet{accent}{tangerine}
+
+% Change some fonts, if necessary
+\renewcommand{\namefont}{\HUGE\fontseries{eb}\selectfont}
+\renewcommand{\taglinefont}{\large\bfseries}
+\renewcommand{\personalinfofont}{\small}
+\renewcommand{\cvsectionfont}{\Large\fontseries{l}\selectfont}
+\renewcommand{\cvsubsectionfont}{\large\fontseries{eb}\selectfont}
+
+
+% Change the bullets for itemize and rating marker
+% for \cvskill if you want to
+\renewcommand{\cvItemMarker}{{\small\textbullet}}
+\renewcommand{\cvRatingMarker}{\faCircle}
+% ...and the markers for the date/location for \cvevent
+% \renewcommand{\cvDateMarker}{\faCalendar*[regular]}
+% \renewcommand{\cvLocationMarker}{\faMapMarker*}
+
+% If your CV/résumé is in a language other than English,
+% then you probably want to change these so that when you
+% copy-paste from the PDF or run pdftotext, the location
+% and date marker icons for \cvevent will paste as correct
+% translations.
+
+%% Use (and optionally edit if necessary) this .tex if you
+%% want an originally numerical reference style like IEEE
+%% for your publication list
+\input{pubs-num.cfg}
+
+\newcommand{\cvarticle}[4]{%
+  \item[\faIcon{#1}] \href{#2}{#3}, {\it #4}
+}
+
+\usepackage{biblatex}
+\addbibresource{publications.bib}
+
+\begin{document}
+\name{Andrés Castillo}
+\tagline{ Investigador | Doctor en mecánica de fluidos }
+
+\personalinfo{%
+  \mailaddress{andres.castillo.castellanos@proton.me}  
+  \linkedin{andrés-castillo-castellanos}
+  \github{acastillo-castellanos}
+  \orcid{0000-0003-2175-324X}
+  \location{París-Saclay, Francia}
+  \phone{(+33) 06 09 80 84 23}  
+}
+
+\makecvheader
+
+\vspace{-1em}
+
+\columnratio{0.4}
+\begin{paracol}{2}
+  
+  \cvsection{\faUser Perfil}
+
+  \textbf{Investigador} con doctorado en \textbf{mecánica de fluidos}. Especializado en la modelización y simulación de 
+  \textbf{transferencias de calor}, \textbf{vórtices} y \textbf{flujos bifásicos}. Proficiente en métodos numéricos, análisis de datos, visualización, cálculo científico y computación de alto rendimiento (HPC). También he impartido 570 horas de docencia a estudiantes de primer ciclo.
+
+  \cvsection{\faHandshake Competencias sociales}
+  \begin{itemize}[style=multiline,leftmargin=1em,align=left,itemsep=0.5em]
+    \item[---] Adaptabilidad y agilidad de aprendizaje
+    \item[---] Resolución creativa de problemas
+    \item[---] Comunicación oral y escrita
+    \item[---] Idiomas \bigskip
+    \begin{itemize}
+      \item[] \cvskill{Español}{5}
+      \item[] \cvskill{Inglés}{5}
+      \item[] \cvskill{Francés}{4}
+      \item[] \cvskill{Italiano}{2}
+    \end{itemize}    
+  \end{itemize}
+  
+  
+  \cvsection{\faCogs EXPERTICIA TÉCNICA}
+  \begin{itemize}[style=multiline, leftmargin=1em,align=left,itemsep=0.5em]
+    \item[---] \textbf{Métodos numéricos:} elementos finitos (FEM), volúmenes finitos (FVM), modelos reducidos, análisis estadístico y tratamiento de señales
+    \item[---] \textbf{CFD:} Basilisk, Ansys CFX, Fluent
+    \item[---] \textbf{Lenguajes:} Python, C, Fortran, MATLAB
+    \item[---] \textbf{HPC:} GDB, DDT, Scalasca, HDF5
+    \item[---] \textbf{Visualización:} ParaView, VisIt, Matplotlib, Mayavi
+    \item[---] \textbf{Otros:} Bash, Git, OpenCV, Ansys APDL, Autodesk Inventor, AutoCAD
+  \end{itemize}
+  
+  \cvsection{\faGraduationCap EDUCACIÓN}
+  
+  \cvevent{Universidad de París VI (UPMC)}{Doctorado en Mecánica de Fluidos}{2017}{París, Francia}
+  
+
+  \cvevent{ENSAM ParisTech}{Máster de investigación en energética y medio ambiente: fluidos y sistemas energéticos}{2013}{París, Francia}
+  
+  
+  \cvevent{Universidad Industrial de Santander (UIS)}{Ingeniero mecánico}{2008}{Bucaramanga, Colombia}
+  
+  
+  \cvsection{\faUsers REFERENCIAS}
+
+  \cvref{Maurice Rossi}{maurice.rossi@sorbonne-universite.fr}{Director de investigación (CNRS) }
+
+  \cvref{Stéphane Le Dizès}{stephane.ledizes@univ-amu.fr}{Director de investigación (CNRS) }
+  
+  \cvref{Benoît-Joseph Gréa}{benoit-joseph.grea@cea.fr}{Investigador (CEA) }
+  
+  \cvref{Frédéric Dias}{frederic.dias@ens-paris-saclay.fr}{Profesor, ENS Paris-Saclay / UCD }
+
+  \cvsection{\faCertificate Certificaciones}
+  
+  \begin{itemize}
+    \item Calificación CNU (sección 60) para puestos de Maître de conférences
+  \end{itemize}
+
+
+  \switchcolumn
+  
+  \cvsection{\faFlask EXPERIENCIA EN INVESTIGACIÓN}
+  \cvevent{Investigador @ Centre Borelli / ENS Paris-Saclay}{}{2022-2025}{París-Saclay, Francia}
+  
+  
+  \begin{itemize}[style=multiline, leftmargin=1em,align=left,itemsep=0.5em]
+    \item[---] Desarrollo de modelos fenomenológicos de la interacción entre las ondas de superficie y la estratificación interna, mediante experimentos y simulaciones, en colaboración con investigadores del CEA-DAM.
+
+    \item[---] Diseño de un nuevo enfoque para estudiar dos fluidos inmiscibles bajo vibraciones horizontales intensas (inestabilidad de las “ondas congeladas”), mediante experimentos y simulaciones, en colaboración con investigadores del CEA-DAM y del CEA-CESTA.
+  \end{itemize}
+
+  \begin{tcolorbox}[colback=accent!5!white, colframe=accent, 
+    title={\small {Colaboradores clave: } 
+    B.-J. Gréa\textsuperscript{CEA}, 
+    A. Briard\textsuperscript{CEA}, 
+    L. Gostiaux\textsuperscript{CNRS}}
+    ]
+  \begin{itemize}[font=\color{accent}, leftmargin=1.25em]\small
+    \cvarticle{file-alt}{}{Mixing induced by Faraday surface waves}{(en preparación)}
+    \cvarticle{file-alt}{https://doi.org/10.1017/jfm.2025.10718}{Frozen waves in the inertial regime}{J. Fluid Mech.}
+  \end{itemize}   
+
+  \begin{center}
+  \includegraphics[width=0.75\linewidth, trim=500 100 500 150, clip]{faramix.png}\\
+  \small\color{accent} Interacción de una onda con una estratificación interna
+
+  \vspace{-1.5em}
+  \end{center} 
+  \end{tcolorbox}
+
+  \cvevent{Investigador @ IRPHE / CNRS / AMU}{}{2019-2022}{Marsella, Francia}
+  
+  \begin{itemize}[style=multiline, leftmargin=1em,align=left,itemsep=0.5em]
+    \item[---] Desarrollo de modelos simplificados para estudiar la estela de un rotor asimétrico en buen acuerdo con los datos experimentales.
+    \item[---] Propuesta de un enfoque para estudiar estelas de rotor con dos vórtices de punta mediante el método de filamentos de vórtice (VFM) en el marco del proyecto ANR/DFG TWIN-HELIX.
+    \item[---] Profesor asistente temporal (ATER), Sección 60, Aix-Marseille Université (2021–2022).
+  \end{itemize}
+
+  \begin{tcolorbox}[colback=accent!5!white, colframe=accent, 
+    title={\small Colaboradores clave: S. Le Dizès\textsuperscript{CNRS}, T. Leweke\textsuperscript{CNRS}}]
+
+  \begin{itemize}[font=\color{accent}, leftmargin=1.25em]\small
+    \cvarticle{file-alt}{https://doi.org/10.1017/flo.2022.33}{%
+    Simplified model for helical vortex dynamics in the wake of an asymmetric rotor}{Flow}
+    \cvarticle{file-alt}{https://doi.org/10.1017/jfm.2022.569}{%
+    Closely spaced co-rotating helical vortices : Long-wave instability}{J. Fluid Mech.}
+    \cvarticle{file-alt}{https://doi.org/10.1103/PhysRevFluids.6.114701}{%
+    Closely spaced corotating helical vortices : General solutions}{Physical Review Fluids}
+  \end{itemize}  
+
+  \begin{center}
+  \includegraphics[width=0.75\linewidth, trim=0 100 300 150, clip]{irphe.png}\\
+  \small\color{accent} Dinámica de la estela de un rotor mediante un modelo de vórtices
+  \end{center}
+
+  \vspace{-1.5em}  
+  \end{tcolorbox}
+
+  
+  \cvevent{Investigador @ IJLRDA / LIMSI / CNRS / UPMC}{}{2013-2018}{París, Francia}
+  
+  \begin{itemize}[style=multiline, leftmargin=1em,align=left,itemsep=0.5em]
+    \item[---] Realización de simulaciones numéricas directas (DNS) para estudiar la convección natural en cavidades cerradas y caracterizar el fenómeno de “inversión del flujo” mediante métodos estadísticos (clustering y POD).
+    \item[---] Profesor asistente temporal (ATER), Sección 60, Polytech UPMC (2016–2017).
+  \end{itemize}
+
+  \begin{tcolorbox}[colback=accent!5!white, colframe=accent, 
+    title={\small Colaboradores clave: M. Rossi\textsuperscript{CNRS}, A. Sergent\textsuperscript{Sorbonne Université}}]
+  \begin{itemize}[font=\color{accent}, leftmargin=1.25em]\small
+    \cvarticle{file-alt}{https://doi.org/10.1017/jfm.2019.598}{% 
+    Cessation and reversals of large-scale structures in square Rayleigh-Bénard
+  cells}{J. Fluid Mech.}
+    \cvarticle{book}{https://hal.sorbonne-universite.fr/tel-01609741v2}{% 
+    Turbulent convection in Rayleigh-Bénard cells with modified boundary conditions}{Doctoral Thesis}
+    \cvarticle{file-alt}{https://doi.org/10.1017/jfm.2016.647}{% 
+    Reversal cycle in square Rayleigh-Bénard cells in turbulent regime}{J. Fluid Mech.}
+  \end{itemize} 
+  \end{tcolorbox}
+
+  \cvsection{\faBuilding EXPERIENCIA EN LA INDUSTRIA}
+  \cvevent{Ingeniero @ Tiger-Sepam / SAEG / B\&G}{}{2009-2011}{Cartagena, Bogotá y Barrancabermeja, Colombia}
+  \begin{itemize}[style=multiline, leftmargin=1em,align=left,itemsep=0.5em]
+    \item[---] Ejecución de la fase A y preparación de las fases B/B1 para el proyecto de ampliación de la refinería de Cartagena en Tiger-Sepam, gestión de materiales y logística.
+    \item[---] Licitaciones, planificación y ejecución de proyectos de HVAC y automatización en SAEG Engineering.
+    \item[---] Contribución al diseño y ejecución de sistemas de HVAC y extracción de humos químicos para el laboratorio industrial de Ecopetrol S.A. en B\&G Ingeniería Ltda.
+  \end{itemize}
+\end{paracol}
+\end{document}
